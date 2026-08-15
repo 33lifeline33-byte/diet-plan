@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Al Assaad - Nutritionist</title>
+    <!-- استيراد الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --primary-light: #4CAF50;
+            --accent-color: #81C784;
+            --bg-color: #F4F6F5;
+            --card-bg: #FFFFFF;
+            --text-color: #333333;
+            --gray-color: #777777;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .screen {
+            display: none;
+            padding: 24px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .login-header h2 {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 22px;
+        }
+
+        .login-header p {
+            color: var(--gray-color);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1B5E20;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 15px;
+        }
+
+        .patient-info h3 {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        /* أزرار التنقل بين الخطة وسجل الأيام */
+        .patient-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .p-tab-btn {
+            flex: 1;
+            padding: 8px;
+            background: #F0F0F0;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .p-tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .p-panel {
+            display: none;
+        }
+
+        .p-panel.active {
+            display: block;
+        }
+
+        /* صندوق ملخص السعرات اليومية */
+        .calories-summary {
+            background: #E8F5E9;
+            border: 1px solid #C8E6C9;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calories-summary div {
+            text-align: center;
+            flex: 1;
+        }
+
+        .calories-summary div:first-child {
+            border-left: 1px solid #C8E6C9;
+        }
+
+        .calories-summary span.number {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .calories-summary span.label {
+            font-size: 12px;
+            color: var(--gray-color);
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #D32F2F;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .meal-card {
+            background: #FAFAFA;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .meal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .food-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #DDD;
+            font-size: 14px;
+        }
+
+        .food-item:last-child {
+            border-bottom: none;
+        }
+
+        .food-details span {
+            display: block;
+            color: var(--gray-color);
+            font-size: 12px;
+        }
+
+        .log-input-group {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .log-input-group input {
+            width: 80px;
+            padding: 6px;
+            border: 1px solid #CCC;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            background-color: var(--primary-light);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-sm:hover {
+            background-color: var(--primary-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: right;
+            border-bottom: 1px solid #EEE;
+            font-size: 13px;
+        }
+
+        table th {
+            color: var(--primary-color);
+            background-color: #FAFAFA;
+        }
+
+        .error-msg {
+            color: #D32F2F;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. شاشة تسجيل الدخول -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-header">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>Noor Al Assaad</h2>
+                <p>Clinical Nutritionist</p>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="username" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn">تسجيل الدخول</button>
+                <div id="loginError" class="error-msg"></div>
+            </form>
+        </div>
+
+        <!-- 2. لوحة تحكم المريض -->
+        <div id="dashboardScreen" class="screen">
+            <div class="dashboard-header">
+                <div class="patient-info">
+                    <h3 id="patientName">أهلاً بك</h3>
+                </div>
+                <button class="logout-btn" onclick="logout()" title="تسجيل خروج"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+
+            <!-- أزرار التنقل بين تسجيل الوجبات وسجل الأيام -->
+            <div class="patient-tabs">
+                <button class="p-tab-btn active" onclick="switchPatientTab('planPanel', this)"><i class="fa-solid fa-utensils"></i> خطة اليوم وتسجيل الوجبات</button>
+                <button class="p-tab-btn" onclick="switchPatientTab('historyPanel', this)"><i class="fa-solid fa-calendar-days"></i> سجل الأيام السابقة</button>
+            </div>
+
+            <!-- التبويب الأول: خطة اليوم -->
+            <div id="planPanel" class="p-panel active">
+                <div class="calories-summary">
+                    <div>
+                        <span class="number" id="targetCalDisplay">0</span>
+                        <span class="label">السعرات المستهدفة</span>
+                    </div>
+                    <div>
+                        <span class="number" id="consumedCalDisplay" style="color: #2E7D32;">0</span>
+                        <span class="label">السعرات المستهلكة اليوم</span>
+                    </div>
+                </div>
+
+                <div id="planContainer">
+                    <div class="loading">جاري تحميل خطتك الغذائية...</div>
+                </div>
+            </div>
+
+            <!-- التبويب الثاني: سجل الأيام -->
+            <div id="historyPanel" class="p-panel">
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label>اختر التاريخ:</label>
+                    <input type="date" id="historyDateInput" onchange="loadHistoryByDate()" style="padding: 8px;">
+                </div>
+                
+                <div style="background: #E8F5E9; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 15px;">
+                    <span style="font-size: 13px; color: var(--gray-color);">إجمالي السعرات في هذا التاريخ:</span>
+                    <strong id="historyTotalCalories" style="font-size: 18px; color: var(--primary-color); display: block;">0 كالوري</strong>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الوجبة</th>
+                                <th>الصنف</th>
+                                <th>الكمية (غ)</th>
+                                <th>السعرات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr><td colspan="4" style="text-align: center; color: #777;">اختر تاريخاً لعرض السجلات.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzOgE8cBbVkD4Tjk9ftIEQ0KRnIgmk5s5KLwXHkfjxGqBMn1vQN1j49Ud_Qhg3_vd8s/exec";
+
+        let currentUser = null;
+        let targetCaloriesLimit = 0;
+
+        function switchPatientTab(panelId, btn) {
+            document.querySelectorAll('.p-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.p-tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+            btn.classList.add('active');
+
+            if(panelId === 'historyPanel') {
+                // ضبط حقل التاريخ ليطابق تاريخ اليوم تلقائياً عند فتحه لأول مرة
+                const today = new Date().toISOString().split('T')[0];
+                if(!document.getElementById('historyDateInput').value) {
+                    document.getElementById('historyDateInput').value = today;
+                }
+                loadHistoryByDate();
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            errorDiv.textContent = "جاري التحقق...";
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "login", username, password })
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    currentUser = username;
+                    targetCaloriesLimit = Number(result.targetCalories) || 0;
+                    document.getElementById('patientName').textContent = result.fullName;
+                    document.getElementById('targetCalDisplay').textContent = targetCaloriesLimit;
+                    
+                    document.getElementById('loginScreen').classList.remove('active');
+                    document.getElementById('dashboardScreen').classList.add('active');
+                    
+                    loadPatientPlan(username);
+                    loadTodayConsumedCalories(username);
+                } else {
+                    errorDiv.textContent = result.message;
+                }
+            } catch (err) {
+                errorDiv.textContent = "حدث خطأ في الاتصال بالخادم.";
+            }
+        }
+
+        async function loadPatientPlan(username) {
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "getPatientPlan", username })
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    renderPlan(result.planItems);
+                } else {
+                    document.getElementById('planContainer').innerHTML = `<p class="error-msg">فشل في تحميل الخطة.</p>`;
+                }
+            } catch (err) {
+                document.getElementById('planContainer').innerHTML = `<p class="error-msg">خطأ في جلب البيانات.</p>`;
+            }
+        }
+
+        async function loadTodayConsumedCalories(username) {
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "getLogs" })
+                });
+                const result = await response.json();
+                
+                if (result.status === "success" && result.logs) {
+                    const today = new Date().toISOString().split('T')[0];
+                    let totalConsumed = 0;
+                    
+                    result.logs.forEach(row => {
+                        let logDate = String(row[0]).split('T')[0];
+                        let logUser = row[1];
+                        let calculatedCal = Number(row[5]) || 0;
+                        
+                        if (logUser === username && logDate === today) {
+                            totalConsumed += calculatedCal;
+                        }
+                    });
+                    
+                    document.getElementById('consumedCalDisplay').textContent = Math.round(totalConsumed);
+                }
+            } catch (err) {
+                console.error("خطأ في تحديث السعرات المستهلكة");
+            }
+        }
+
+        // جلب وعرض السجلات حسب التاريخ الذي يحدده المريض
+        async function loadHistoryByDate() {
+            const selectedDate = document.getElementById('historyDateInput').value;
+            const tbody = document.getElementById('historyTableBody');
+            const totalDisplay = document.getElementById('historyTotalCalories');
+            
+            if(!selectedDate) return;
+
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #777;">جاري البحث...</td></tr>`;
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "getLogs" })
+                });
+                const result = await response.json();
+
+                if (result.status === "success" && result.logs) {
+                    let html = "";
+                    let totalDayCals = 0;
+
+                    result.logs.forEach(row => {
+                        let logDate = String(row[0]).split('T')[0];
+                        let logUser = row[1];
+                        
+                        if (logUser === currentUser && logDate === selectedDate) {
+                            let meal = row[2];
+                            let food = row[3];
+                            let weight = row[4];
+                            let cals = Math.round(Number(row[5]) || 0);
+
+                            totalDayCals += cals;
+                            html += `
+                                <tr>
+                                    <td>${meal}</td>
+                                    <td>${food}</td>
+                                    <td>${weight} غ</td>
+                                    <td>${cals} كالوري</td>
+                                </tr>
+                            `;
+                        }
+                    });
+
+                    if(html === "") {
+                        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #777;">لا توجد سجلات مسجلة في هذا التاريخ.</td></tr>`;
+                    } else {
+                        tbody.innerHTML = html;
+                    }
+                    totalDisplay.textContent = `${totalDayCals} كالوري`;
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: red;">فشل في جلب السجلات.</td></tr>`;
+                }
+            } catch(err) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: red;">خطأ في الاتصال.</td></tr>`;
+            }
+        }
+
+        function renderPlan(items) {
+            const container = document.getElementById('planContainer');
+            if (!items.length) {
+                container.innerHTML = `<p style="text-align:center; color:#777;">لا توجد خطة غذائية معتمدة حالياً.</p>`;
+                return;
+            }
+
+            const grouped = {};
+            items.forEach(item => {
+                if (!grouped[item.mealType]) grouped[item.mealType] = [];
+                grouped[item.mealType].push(item);
+            });
+
+            let html = '';
+            for (const [mealType, foods] of Object.entries(grouped)) {
+                html += `
+                    <div class="meal-card">
+                        <div class="meal-title"><i class="fa-solid fa-utensils"></i> ${mealType}</div>
+                `;
+                foods.forEach((food, index) => {
+                    html += `
+                        <div class="food-item">
+                            <div class="food-details">
+                                <strong>${food.foodName}</strong>
+                                <span>الكمية المطلوبة: ${food.targetWeight} غرام</span>
+                            </div>
+                            <div class="log-input-group">
+                                <input type="number" id="input_${mealType}_${index}" placeholder="الكمية" value="${food.targetWeight}">
+                                <button class="btn-sm" onclick="logFoodRecord('${mealType}', '${food.foodName}', 'input_${mealType}_${index}')">تسجيل</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        async function logFoodRecord(mealType, foodName, inputId) {
+            const weight = document.getElementById(inputId).value;
+            if (!weight || weight <= 0) {
+                alert("الرجاء إدخال كمية صحيحة");
+                return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: "logFood",
+                        username: currentUser,
+                        date: today,
+                        mealType: mealType,
+                        foodName: foodName,
+                        weight: Number(weight)
+                    })
+                });
+                const result = await response.json();
+                if (result.status === "success") {
+                    alert(`تم تسجيل الوجبة بنجاح! السعرات المحسوبة: ${Math.round(result.calculatedCalories)} كالوري`);
+                    loadTodayConsumedCalories(currentUser);
+                } else {
+                    alert("حدث خطأ أثناء الحفظ");
+                }
+            } catch (err) {
+                alert("خطأ في الاتصال");
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            targetCaloriesLimit = 0;
+            document.getElementById('dashboardScreen').classList.remove('active');
+            document.getElementById('loginScreen').classList.add('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('consumedCalDisplay').textContent = '0';
+        }
+    </script>
+</body>
+</html>
